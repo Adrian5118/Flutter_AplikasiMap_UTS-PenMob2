@@ -35,6 +35,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_map: ^8.2.2
+  flutter_native_splash: ^2.4.7
 
 dev_dependencies:
   flutter_test:
@@ -88,3 +89,13 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+flutter_native_splash:
+  color: "#ffffff"
+  image: "assets/splash_icon.png" # Manually download the icon here: https://idn.freepik.com/ikon/map-pin_9356230 -> Then place it in assets folder.
+  fullscreen: true
+
+  android_12:
+    color: "#ffffff"
+    image: "assets/splash_icon.png"
+    icon_background_color: "#ffffff"

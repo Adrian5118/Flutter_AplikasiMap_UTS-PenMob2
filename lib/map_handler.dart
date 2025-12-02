@@ -1,31 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:simple_flutter_map/map_list.dart';
 
-class MapHandlerWidget extends StatefulWidget {
-  const MapHandlerWidget({
-    super.key,
-    this.latitude = 50.0,
-    this.longitude = 0.0,
-    this.zoom = 6.0,
-  });
+class MapHandlerWidget extends StatelessWidget {
+  const MapHandlerWidget({super.key});
 
-  final double latitude;
-  final double longitude;
-  final double zoom;
-
-  @override
-  State<MapHandlerWidget> createState() => _MapHandlerWidgetState();
-}
-
-class _MapHandlerWidgetState extends State<MapHandlerWidget> {
   @override
   Widget build(BuildContext context) {
+    final savedMap = ModalRoute.of(context)!.settings.arguments as MapListItem;
+    final MapController mapController = MapController();
+
     return Scaffold(
+      appBar: AppBar(title: Center(child: Text(savedMap.name))),
       body: FlutterMap(
+        mapController: mapController,
         options: MapOptions(
-          initialCenter: LatLng(widget.latitude, widget.longitude),
-          initialZoom: widget.zoom,
+          initialCenter: LatLng(savedMap.latitude, savedMap.longitude),
+          initialZoom: 7.3,
         ),
         children: [
           TileLayer(
@@ -37,11 +29,48 @@ class _MapHandlerWidgetState extends State<MapHandlerWidget> {
           ),
         ],
       ),
+      drawer: Drawer(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.symmetric(vertical: 10),
+                  child: const Text(
+                    "Information",
+                    style: TextStyle(fontSize: 24),
+                  ),
+                ),
+                Text(
+                  "Latitude: ${savedMap.latitude.abs()}° ${savedMap.latitude >= 0 ? 'N' : 'S'}",
+                ),
+                Text(
+                  "Longitude: ${savedMap.longitude.abs()}° ${savedMap.longitude >= 0 ? 'E' : 'W'}",
+                ),
+              ],
+            ),
+            ElevatedButton(
+              onPressed: () => {
+                Navigator.popUntil(context, ModalRoute.withName("/")),
+              },
+              child: Container(
+                padding: EdgeInsets.symmetric(vertical: 20),
+                child: const Text("Back to Pin List"),
+              ),
+            ),
+          ],
+        ),
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          Navigator.pop(context);
+          mapController.move(
+            LatLng(savedMap.latitude, savedMap.longitude),
+            7.3,
+          );
         },
-        child: Icon(Icons.close),
+        child: Icon(Icons.room),
       ),
     );
   }
